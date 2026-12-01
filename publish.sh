@@ -16,16 +16,20 @@ cd "$SRC_DIR"
 
 echo "[*] Source : $SRC_DIR"
 echo "[*] Target : ${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_PATH} (port ${REMOTE_PORT})"
-echo "[*] Excluded: .git/, ${SCRIPT_NAME}"
+echo "[*] Excluded: .git/, .serena/, ${SCRIPT_NAME}"
 echo
 
 # Build a clean staging dir so scp -r uploads only what we want
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
-# Copy everything except .git and the script itself into staging
-# (uses tar to preserve structure with excludes)
+# Copy everything except VCS, local agent metadata, and the script itself into staging
+# (uses tar to preserve structure including .htaccess and .well-known)
 tar --exclude='.git' \
+    --exclude='.gitignore' \
+    --exclude='.serena' \
+    --exclude='.DS_Store' \
+    --exclude='*.swp' \
     --exclude="${SCRIPT_NAME}" \
     --exclude='publish.sh' \
     -cf - . | tar -xf - -C "$STAGE"

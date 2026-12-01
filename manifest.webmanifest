@@ -1,20 +1,33 @@
 {
+    "id": "/",
     "name": "Layer 0",
     "short_name": "Layer 0",
-    "description": "Physical Privilege Escalation - Operator-Community für Physical Red Teaming, Covert Entry und Sperrtechnik. Mittelhessen (Marburg / Frankfurt).",
+    "description": "Physical Privilege Escalation · Operator Community für Physical Red Teaming, Covert Entry und Sperrtechnik in Mittelhessen (Marburg und Frankfurt).",
     "start_url": "/",
     "scope": "/",
     "display": "standalone",
-    "background_color": "#0B0C10",
-    "theme_color": "#0B0C10",
+    "background_color": "#0A0D12",
+    "theme_color": "#0A0D12",
     "lang": "de-DE",
     "dir": "ltr",
     "categories": ["security", "education", "community"],
     "icons": [
         {
-            "src": "/assets/layer0.png",
-            "sizes": "any",
+            "src": "/assets/icon-192.png",
+            "sizes": "192x192",
             "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/assets/layer0.png",
+            "sizes": "300x300",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/assets/layer0.webp",
+            "sizes": "300x300",
+            "type": "image/webp",
             "purpose": "any"
         }
     ]

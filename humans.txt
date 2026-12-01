@@ -15,11 +15,11 @@
     URL:           https://www.evait.de
 
 /* SITE */
-    Last update:   2026-05-02
+    Last update:   2026-12-01
     Language:      Deutsch
     Doctype:       HTML5
     IDE:           VS Code
-    Standards:     HTML5, CSS3 (Tailwind), Vanilla JS
+    Standards:     HTML5, Modern CSS (@layer, Popover, Scroll-Driven Animations), Vanilla ES Modules
 
                                 # # #
               _                          ___
