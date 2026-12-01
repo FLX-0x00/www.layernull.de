@@ -184,14 +184,10 @@
 
         <!-- ============== HERO ============== -->
         <section class="surface-blueprint hero-section" aria-labelledby="main-heading">
-            <!-- Decorative CAD Schematic: Pin-Tumbler Cylinder + Shear Line + RF Reticle -->
-            <svg class="hero-schematic" aria-hidden="true" viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="310" cy="145" r="108" stroke="#283344" stroke-width="1" stroke-dasharray="3 5"/>
-                <circle cx="310" cy="145" r="78" stroke="#39485E" stroke-width="1"/>
-                <circle cx="310" cy="145" r="52" stroke="#2EE2E6" stroke-opacity="0.32" stroke-width="1"/>
-                <line x1="175" y1="145" x2="405" y2="145" stroke="#2EE2E6" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4"/>
-                <line x1="310" y1="20" x2="310" y2="270" stroke="#283344" stroke-width="1" stroke-dasharray="4 4"/>
-                <!-- Schematic 5-pin chamber stack -->
+            <!-- Decorative CAD Schematic: Left = 5-Pin Shear Line · Right = Symmetric 13.56 MHz RFID Planar Coil & IC -->
+            <svg class="hero-schematic" aria-hidden="true" viewBox="0 0 440 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- FIG.01: 5-Pin Tumbler Shear Line (centered at x=117) -->
+                <text x="117" y="46" text-anchor="middle" fill="#8696AC" fill-opacity="0.62" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1.5">FIG.01 // SHEAR_LINE</text>
                 <g stroke="#39485E" stroke-width="1">
                     <rect x="48" y="62" width="18" height="82" fill="#0E131A" fill-opacity="0.6"/>
                     <rect x="78" y="62" width="18" height="82" fill="#0E131A" fill-opacity="0.6"/>
@@ -199,8 +195,8 @@
                     <rect x="138" y="62" width="18" height="82" fill="#0E131A" fill-opacity="0.6"/>
                     <rect x="168" y="62" width="18" height="82" fill="#0E131A" fill-opacity="0.6"/>
                 </g>
-                <!-- Driver & key pins aligned at shear line y=114 -->
-                <line x1="34" y1="114" x2="202" y2="114" stroke="#2EE2E6" stroke-opacity="0.55" stroke-width="1"/>
+                <!-- Shear line symmetric around x=117 (34..200) -->
+                <line x1="34" y1="114" x2="200" y2="114" stroke="#2EE2E6" stroke-opacity="0.58" stroke-width="1"/>
                 <g fill="#2EE2E6" fill-opacity="0.22" stroke="#2EE2E6" stroke-opacity="0.55" stroke-width="1">
                     <rect x="51" y="86" width="12" height="26"/>
                     <rect x="81" y="92" width="12" height="20"/>
@@ -215,10 +211,42 @@
                     <rect x="141" y="116" width="12" height="19"/>
                     <rect x="171" y="116" width="12" height="23"/>
                 </g>
-                <!-- Keyway plug profile in reticle -->
-                <path d="M303 112 H318 V134 L311 140 V156 L317 162 V178 H303 V158 L309 152 V136 L303 130 Z" stroke="#2EE2E6" stroke-opacity="0.65" stroke-width="1.2" fill="#2EE2E6" fill-opacity="0.08"/>
-                <text x="36" y="50" fill="#8696AC" fill-opacity="0.6" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1.5">FIG.00 // SHEAR_LINE + RF_FIELD</text>
-                <text x="256" y="274" fill="#8696AC" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1.5">13.56 MHZ / OSDP</text>
+                <text x="117" y="162" text-anchor="middle" fill="#8696AC" fill-opacity="0.5" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="1.5">5 PIN · MECH</text>
+
+                <!-- FIG.02: Symmetric 13.56 MHz Planar Transponder Coil & IC Die (centered at cx=320, cy=145) -->
+                <text x="320" y="26" text-anchor="middle" fill="#8696AC" fill-opacity="0.62" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1.5">FIG.02 // RF_COIL</text>
+                <circle cx="320" cy="145" r="104" stroke="#283344" stroke-width="1" stroke-dasharray="3 5"/>
+
+                <!-- Symmetric 4-way CAD crosshair with center clearance -->
+                <g stroke="#283344" stroke-width="1" stroke-dasharray="3 4">
+                    <line x1="208" y1="145" x2="296" y2="145"/>
+                    <line x1="344" y1="145" x2="432" y2="145"/>
+                    <line x1="320" y1="33" x2="320" y2="121"/>
+                    <line x1="320" y1="169" x2="320" y2="257"/>
+                </g>
+
+                <!-- 3-Turn Planar Inductive Antenna Windings (strictly symmetric around 320, 145) -->
+                <rect x="256" y="89" width="128" height="112" rx="16" stroke="#39485E" stroke-opacity="0.75" stroke-width="1"/>
+                <rect x="265" y="98" width="110" height="94" rx="12" stroke="#39485E" stroke-opacity="0.95" stroke-width="1"/>
+                <rect x="274" y="107" width="92" height="76" rx="8" stroke="#2EE2E6" stroke-opacity="0.48" stroke-width="1"/>
+
+                <!-- Resonant coupling ring -->
+                <circle cx="320" cy="145" r="26" stroke="#2EE2E6" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="2 3"/>
+
+                <!-- Symmetric feed traces from coil to transponder IC -->
+                <g stroke="#2EE2E6" stroke-opacity="0.55" stroke-width="1">
+                    <line x1="320" y1="107" x2="320" y2="133"/>
+                    <line x1="320" y1="157" x2="320" y2="183"/>
+                    <line x1="274" y1="145" x2="308" y2="145"/>
+                    <line x1="332" y1="145" x2="366" y2="145"/>
+                </g>
+
+                <!-- Center Transponder IC Package & Silicon Die -->
+                <rect x="308" y="133" width="24" height="24" rx="2" fill="#0E131A" stroke="#2EE2E6" stroke-opacity="0.68" stroke-width="1.2"/>
+                <rect x="314" y="139" width="12" height="12" fill="#2EE2E6" fill-opacity="0.18" stroke="#2EE2E6" stroke-opacity="0.55" stroke-width="1"/>
+                <circle cx="320" cy="145" r="1.5" fill="#2EE2E6" fill-opacity="0.8"/>
+
+                <text x="320" y="272" text-anchor="middle" fill="#8696AC" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1.5">13.56 MHZ / OSDP</text>
             </svg>
 
             <div class="container">
